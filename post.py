@@ -1,7 +1,7 @@
 """Posts the day's Ranbhoomi Gatha reel on Instagram. Part N belongs to 26 Dec 2026 + N days, 7:30 PM India time.
 MODE=post (default) posts at most one part. MODE=test prepares a reel at Instagram but never publishes it."""
 import datetime as D, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
-API = os.environ.get("IG_API", "https://graph.facebook.com/v23.0")
+API = os.environ.get("IG_API", "https://graph.facebook.com/v27.0")
 WAIT = float(os.environ.get("IG_WAIT", "10"))
 IST = D.timezone(D.timedelta(hours=5, minutes=30))
 ACCOUNT = "ranbhoomigatha"
