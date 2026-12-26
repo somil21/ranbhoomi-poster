@@ -19,10 +19,10 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           MODE: ${{ inputs.mode || 'post' }}
-      - name: Save the renewed key (encrypted)
+      - name: Save the Page key (encrypted)
         if: always()
         run: |
           git add key.enc 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
-          git -c user.name=poster -c user.email=poster@users.noreply.github.com commit -m "Renew key"
+          git -c user.name=poster -c user.email=poster@users.noreply.github.com commit -m "Save key"
           git pull --rebase && git push
