@@ -1,0 +1,28 @@
+name: Instagram daily reel
+on:
+  schedule:            # UTC; India time is 5:30 ahead. Later runs only act if the first was late or failed.
+    - cron: "3 14 * * *"    # 7:33 PM
+    - cron: "41 14 * * *"   # 8:11 PM
+    - cron: "17 16 * * *"   # 9:47 PM
+  workflow_dispatch:
+    inputs:
+      mode: {description: "test = check only, post = post what is due", type: choice, options: [test, post], default: test}
+permissions: {contents: write}
+concurrency: {group: instagram, cancel-in-progress: false}
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 post.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MODE: ${{ inputs.mode || 'post' }}
+      - name: Save the renewed key (encrypted)
+        if: always()
+        run: |
+          git add key.enc 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git -c user.name=poster -c user.email=poster@users.noreply.github.com commit -m "Renew key"
+          git pull --rebase && git push
