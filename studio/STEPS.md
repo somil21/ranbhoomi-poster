@@ -10,7 +10,7 @@ All parts are listed in `studio/plan/plan.json` (ep30 to ep398, up to 28 Jan 202
 
 ## How many
 1. On `main`, the highest `studio/episodes/epNN.js` is the last finished part.
-2. If its date is more than 35 days away, make nothing and say so. Otherwise make the next **4** parts, in plan order, without gaps.
+2. If its date is 42 days or more away, make nothing and say so. Otherwise make the next **4** parts, in plan order, without gaps.
 3. If a branch `claude/episodes-*` from an earlier run already holds these parts and is not on `main`, take its files as your start instead of writing them again.
 
 ## Facts first
