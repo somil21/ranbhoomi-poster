@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>render</title>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { drawFrame } from './stage.js';
+const q = new URLSearchParams(location.search), id = q.get('ep'), mode = q.get('mode');
+const post = (u, b) => fetch(u, { method: 'POST', body: b });
+try {
+  const ep = (await import(`../episodes/${id}.js`)).default, tm = await (await fetch(`/build/${id}/timing.json`)).json();
+  const cv = document.getElementById('c'), g = cv.getContext('2d', { alpha: false });
+  await document.fonts.ready;
+  const jpg = (c, k) => new Promise(r => c.toBlob(r, 'image/jpeg', k));
+  if (mode === 'sheet') { // contact sheet: several moments per scene, for visual checking
+    const per = +(q.get('per') || 2), n = tm.scenes.length * per, cols = +(q.get('cols') || 6), rows = Math.ceil(n / cols), w = 360, h = 640, s = new OffscreenCanvas(cols * w, rows * h), sg = s.getContext('2d');
+    let k = 0; for (const sc of tm.scenes) for (let j = 0; j < per; j++) { const u = (j + .7) / (per + .25); drawFrame(g, ep, tm, sc.start + sc.dur * u); sg.drawImage(cv, (k % cols) * w, Math.floor(k / cols) * h, w, h); k++; }
+    await post('/sheet', await s.convertToBlob({ type: 'image/jpeg', quality: .88 }));
+  } else if (mode === 'still') { drawFrame(g, ep, tm, +q.get('t')); await post('/sheet', await jpg(cv, .93)); }
+  else { const fps = 30, N = Math.round(tm.total * fps); let prev = Promise.resolve();
+    for (let i = 0; i < N; i++) { drawFrame(g, ep, tm, i / fps); const b = await jpg(cv, .93); await prev; prev = post('/frame', b); }
+    await prev; }
+  await post('/done', 'ok');
+} catch (e) { await post('/error', String(e.stack || e)); }
+</script>

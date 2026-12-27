@@ -1,3 +1,7 @@
 __pycache__/
 .media/
 client_secret*
+studio/build/
+studio/out/
+studio/upload/
+studio/models/
