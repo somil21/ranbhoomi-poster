@@ -1,0 +1,7 @@
+pictures for 7ad5d29a9417d7efe86008201411a14ae07f7970: build success, put online: skipped
+--- ep40.txt
+all fine
+ep40 sheet ok in 8s
+ep40: voice 57.4s, 6 scenes
+ep40 sheet ok 68s
+ALL DONE
