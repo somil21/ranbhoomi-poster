@@ -1,8 +1,10 @@
 name: Instagram daily reel
 on:
-  schedule:            # UTC; India time is 5:30 ahead. Later runs only act if the first was late or failed.
-    - cron: "3 14 * * *"    # 7:33 PM
-    - cron: "41 14 * * *"   # 8:11 PM
+  schedule:            # UTC; India time is 5:30 ahead. GitHub starts timed runs hours late, so the first ones begin early and wait for 7:30 PM.
+    - cron: "17 9 * * *"    # 2:47 PM, waits
+    - cron: "47 10 * * *"   # 4:17 PM, waits
+    - cron: "23 12 * * *"   # 5:53 PM, waits
+    - cron: "3 14 * * *"    # 7:33 PM. This and later runs only act if the reel is still missing.
     - cron: "17 16 * * *"   # 9:47 PM
   workflow_dispatch:
     inputs:
@@ -12,10 +14,17 @@ concurrency: {group: instagram, cancel-in-progress: false}
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for 7:30 PM India time
+        if: github.event_name == 'schedule'
+        run: |
+          left=$(( $(date -u -d "14:00:20" +%s) - $(date -u +%s) ))
+          if [ $left -gt 0 ] && [ $left -le 18000 ]; then echo "Waiting $left seconds"; sleep $left; else echo "No wait"; fi
+      - run: git pull -q --rebase origin main   # captions may have been added while waiting
       - run: python3 post.py
+        timeout-minutes: 15
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           MODE: ${{ inputs.mode || 'post' }}
