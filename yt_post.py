@@ -1,6 +1,6 @@
 """Uploads coming Ranbhoomi Gatha parts to YouTube ahead of time; YouTube itself makes each one public on its day at 7:30 PM India time.
 Part N belongs to 26 Dec 2026 + N days. MODE=post (default) uploads what is missing. MODE=test only checks the key and shows the plan."""
-import datetime as D, json, os, re, urllib.error, urllib.parse, urllib.request
+import datetime as D, json, os, re, time, urllib.error, urllib.parse, urllib.request
 API = os.environ.get("YT_API", "https://www.googleapis.com")
 TOKEN_URL = os.environ.get("YT_TOKEN_URL", "https://oauth2.googleapis.com/token")
 CHANNEL = "UCuG5vERWy9Lx0mWDs_u2Tpg"          # Ranbhoomi Gatha. Any other channel is refused.
@@ -52,8 +52,18 @@ def on_channel(auth):
         page = r.get("nextPageToken")
         if not page: return titles, days
 
+RETRY = float(os.environ.get("RETRY", "4"))     # waits 4, 8, 16... seconds
+def fetch(url):
+    """The video file. GitHub's file server is sometimes too busy for a moment, so try a few times."""
+    for i in range(6):
+        try: return urllib.request.urlopen(url, timeout=120).read()
+        except OSError as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429: raise SystemExit(f"The video file is missing online ({e.code}). Nothing uploaded.") from None
+            time.sleep(RETRY * 2 ** i)
+    raise SystemExit("GitHub was too busy to hand over the video. Nothing uploaded; the next run tries again.")
+
 def upload(auth, p, when):
-    video = send("GET", p["video"], timeout=180)[1]
+    video = fetch(p["video"])
     if len(video) < 100000: raise SystemExit("The video file looks broken. Nothing uploaded.")
     meta = {"snippet": {"title": p["yt_title"], "description": p["yt_description"], "categoryId": "27"},
             "status": {"privacyStatus": "private", "publishAt": when.astimezone(D.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "selfDeclaredMadeForKids": False}}

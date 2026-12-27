@@ -11,7 +11,9 @@ class H(http.server.BaseHTTPRequestHandler):
         s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
     def do_GET(s):
         u = U.urlparse(s.path); q = dict(U.parse_qsl(u.query))
-        if u.path.endswith(".mp4"): return s.r(b"x" * 200000)
+        if u.path.endswith(".mp4"):
+            if S.get("busy", 0) > 0: S["busy"] -= 1; return s.r({}, 503)
+            return s.r(b"x" * 200000) if not S.get("gone") else s.r({}, 404)
         assert s.headers["Authorization"] == "Bearer AT"
         if u.path.endswith("/channels"): s.r({"items": [{"id": c, "contentDetails": {"relatedPlaylists": {"uploads": "UU"}}} for c in S["ch"]]})
         elif u.path.endswith("/playlistItems"):
@@ -37,7 +39,7 @@ def seed(n, title=None):
     import datetime as D
     S["vids"].insert(0, {"snippet": {"title": title or E[f"ep{n:02d}"]["youtube_title"]}, "status": {"privacyStatus": "private", "publishAt": (D.datetime(2026, 12, 26, 14) + D.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%SZ")}})
 def run(now, mode="post", key='{"client_id":"a","client_secret":"SEC","refresh_token":"REF"}'):
-    e = dict(os.environ, YT_API=B, YT_TOKEN_URL=B + "/token", YT_KEY=key, NOW=now, MODE=mode, PYTHONUTF8="1")
+    e = dict(os.environ, YT_API=B, YT_TOKEN_URL=B + "/token", YT_KEY=key, NOW=now, MODE=mode, PYTHONUTF8="1", RETRY="0.01")
     r = subprocess.run([sys.executable, T + "/yt_post.py"], env=e, capture_output=True, text=True, encoding="utf-8"); o = r.stdout + r.stderr
     assert "SEC" not in o and "REF" not in o and "Bearer" not in o, "key shown!"
     return o, r.returncode
@@ -61,4 +63,6 @@ ten(); S["badtoken"] = True; o, c = run(A); ok("dead key says so plainly", c != 
 ten(); S["bad"] = True; o, c = run(A); ok("date not accepted: stops after one", c != 0 and S["starts"] == 1, o)
 ten(); S["limit"] = 0; o, c = run("2027-01-05T09:00:00+05:30"); ok("part due soon and stuck: run fails, so GitHub emails", c != 0 and "[11" in o, o)
 ten(); o, c = run("2027-01-06T20:00:00+05:30"); ok("a passed date is not posted late", c != 0 and E["ep11"]["youtube_title"] not in up() and "[11]" in o, o)
+ten(); S["busy"] = 3; o, c = run(A); ok("GitHub busy for a moment: tries again and uploads", c == 0 and len(S["vids"]) == 15, o)
+ten(); S["busy"] = 99; o, c = run(A); ok("GitHub busy for long: plain message, nothing sent to YouTube", c != 0 and "too busy" in o and S["starts"] == 0, o)
 shutil.rmtree(T); print("ALL OK" if not fails else f"{fails} FAILED"); sys.exit(bool(fails))

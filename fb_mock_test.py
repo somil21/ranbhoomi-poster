@@ -9,7 +9,9 @@ class H(http.server.BaseHTTPRequestHandler):
         b = o if isinstance(o, bytes) else json.dumps(o).encode(); s.send_response(c); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
     def do_GET(s):
         u = U.urlparse(s.path); q = dict(U.parse_qsl(u.query))
-        if u.path.endswith(".mp4"): return s.r(b"x" * 200000)
+        if u.path.endswith(".mp4"):
+            if S.get("busy", 0) > 0: S["busy"] -= 1; return s.r({}, 503)
+            return s.r(b"x" * 200000) if not S.get("gone") else s.r({}, 404)
         if S["dead"]: return s.r({"error": {"message": "Session expired", "code": 190}}, 400)
         if u.path == "/me/accounts": assert q["access_token"] == "USERKEY"; return s.r({"data": [{"id": p, "access_token": "PAGEKEY" if p == PAGE else "OTHERKEY"} for p in S["pages"]]})
         assert q["access_token"] == "PAGEKEY"
@@ -41,7 +43,7 @@ def new():
     for f in ("fb_key.enc", "fb_done.json"):
         if os.path.exists(f"{T}/{f}"): os.remove(f"{T}/{f}")
 def run(now, mode="post", key="USERKEY"):
-    e = dict(os.environ, FB_API=B, FB_RUPLOAD=B + "/up/", FB_WAIT="0.01", FB_KEY=key, NOW=now, MODE=mode, PYTHONUTF8="1")
+    e = dict(os.environ, FB_API=B, FB_RUPLOAD=B + "/up/", FB_WAIT="0.01", FB_KEY=key, NOW=now, MODE=mode, PYTHONUTF8="1", RETRY="0.01")
     r = subprocess.run([sys.executable, T + "/fb_post.py"], env=e, capture_output=True, text=True, encoding="utf-8"); o = r.stdout + r.stderr
     assert "USERKEY" not in o and "PAGEKEY" not in o and "access_token" not in o and "Traceback" not in o, "key shown or crash: " + o[-900:].replace("USERKEY", "*").replace("PAGEKEY", "*")
     return o, r.returncode
@@ -70,4 +72,7 @@ new(); S["proc"] = "error"; o, c = run(A); ok("bad video: run fails, so GitHub e
 new(); S["limit"] = 0; o, c = run("2027-01-24T09:00:00+05:30"); ok("part due soon and stuck: run fails", c != 0 and "30" in o, o)
 new(); o, c = run("2027-01-25T21:00:00+05:30"); ok("a passed date is not posted late", c != 0 and E["ep30"]["facebook"] not in texts() and "[30]" in o, o)
 new(); S["data"] = int(D.datetime(2026, 12, 30, tzinfo=IST).timestamp()); o, c = run(A); ok("key about to end: uploads, then warns", c != 0 and len(texts()) == 1 and "renewing" in o, o)
+new(); S["busy"] = 3; o, c = run(A); ok("GitHub busy for a moment: tries again and uploads", c == 0 and len(texts()) == 1, o)
+new(); S["busy"] = 99; o, c = run(A); ok("GitHub busy for long: plain message, nothing sent to Facebook", c != 0 and "too busy" in o and S["starts"] == 0, o)
+new(); S["gone"] = True; o, c = run(A); ok("video missing online: says so", c != 0 and "missing online" in o and S["starts"] == 0, o)
 shutil.rmtree(T); print("ALL OK" if not fails else f"{fails} FAILED"); sys.exit(bool(fails))

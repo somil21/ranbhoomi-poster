@@ -4,6 +4,7 @@ import datetime as D, json, os, subprocess, time, urllib.error, urllib.parse, ur
 API = os.environ.get("FB_API", "https://graph.facebook.com/v27.0")
 RUPLOAD = os.environ.get("FB_RUPLOAD", "https://rupload.facebook.com/")
 WAIT = float(os.environ.get("FB_WAIT", "6"))
+RETRY = float(os.environ.get("RETRY", "4"))     # waits 4, 8, 16... seconds
 PAGE = "1549226734934703"      # Ranbhoomi Gatha. No other Page is ever used.
 FIRST = 30                     # parts 1-29 were scheduled by hand in Business Suite on 26 Dec 2026
 AHEAD = D.timedelta(days=28, hours=20)   # Facebook takes dates up to 29 days ahead
@@ -71,9 +72,18 @@ def on_page(t):
             if not after: break
     return texts, days
 
+def fetch(url):
+    """The video file. GitHub's file server is sometimes too busy for a moment, so try a few times."""
+    for i in range(6):
+        try: return urllib.request.urlopen(url, timeout=120).read()
+        except OSError as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429: raise SystemExit(f"The video file is missing online ({e.code}). Nothing uploaded.") from None
+            time.sleep(RETRY * 2 ** i)
+    raise SystemExit("GitHub was too busy to hand over the video. Nothing uploaded; the next run tries again.")
+
 def upload(t, n, p, done):
     def note(v): done[str(n)] = v; json.dump(done, open(DONE, "w"), indent=1)
-    video = urllib.request.urlopen(p["video"], timeout=180).read()
+    video = fetch(p["video"])
     if len(video) < 100000: raise SystemExit("The video file looks broken. Nothing uploaded.")
     s = call("POST", f"/{PAGE}/video_reels", upload_phase="start", access_token=t)
     if not s["upload_url"].startswith(RUPLOAD): raise SystemExit("Unexpected upload address. Nothing uploaded.")
