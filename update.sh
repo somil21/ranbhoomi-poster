@@ -2,6 +2,8 @@
 # Run after new episodes are made: refreshes captions (main branch) and videos (media branch).
 set -e
 cd "$(dirname "$0")"
+# Since 28 Dec 2026 episodes are made online (studio/, workflow "Make episodes"). The PC no longer has the newest parts, so running this would remove them.
+if [ "$1" != force ]; then echo "Not needed any more: new episodes go online by themselves. Nothing changed."; exit 0; fi
 git pull -q --rebase origin main
 python - <<'P'
 import json, os
