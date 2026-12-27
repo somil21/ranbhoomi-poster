@@ -8,7 +8,7 @@ import json, os
 S = "C:/Users/somil/Documents/mewar-reels/"
 E = json.load(open(S + "posts/schedule_posts.json", encoding="utf-8"))["episodes"]
 out = {str(int(k[2:])): dict(video=f"https://raw.githubusercontent.com/somil21/ranbhoomi-poster/media/{k}.mp4", caption=v["instagram"],
-                            yt_title=v["youtube_title"], yt_description=v["youtube_description"])
+                            yt_title=v["youtube_title"], yt_description=v["youtube_description"], fb_text=v["facebook"])
        for k, v in E.items() if os.path.exists(S + f"upload/{k}.mp4")}
 json.dump(out, open("posts.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 print(len(out), "parts, last:", max(map(int, out)))

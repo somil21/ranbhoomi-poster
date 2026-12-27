@@ -7,3 +7,9 @@ To check without posting: Actions > Instagram daily reel > Run workflow > test.
 `yt_post.py` uploads coming parts up to 21 days early, set to go public on their own day at 7:30 PM India time. It runs twice a day (`youtube.yml`), at most 5 uploads each time.
 It only accepts the Ranbhoomi Gatha channel and looks at the channel first, so no part goes up twice.
 The key is the repository secret `YT_KEY`, made with `get_youtube_key.py` on the PC. Until it exists, the run does nothing. To check without uploading: Actions > YouTube uploads > Run workflow > test.
+
+## Facebook
+`fb_post.py` schedules coming parts on the Ranbhoomi Gatha Page up to 28 days early (Facebook's limit is 29), for 7:30 PM India time. It runs twice a day (`facebook.yml`), at most 3 uploads each time. It starts at part 30: parts 1-29 were scheduled by hand.
+It only accepts that one Page. `fb_done.json` lists what it uploaded, and it also reads the Page first, so no part goes up twice. `"check"` in that file means Facebook gave no clear answer: look in Business Suite.
+The key is the repository secret `FB_KEY` (permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, extended before pasting). On first use it is swapped for the Page's own key, kept encrypted in `fb_key.enc`. After pasting a new key, delete `fb_key.enc`. Until the secret exists, the run does nothing.
+The Meta app must be published, or only its owner can see the posts. To check without uploading: Actions > Facebook uploads > Run workflow > test.
