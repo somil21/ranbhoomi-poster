@@ -1,0 +1,20 @@
+name: YouTube uploads
+on:
+  schedule:            # UTC. Times do not matter much: parts go up days early and YouTube publishes them at 7:30 PM India time.
+    - cron: "37 3 * * *"
+    - cron: "19 17 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: {description: "test = check only, post = upload what is missing", type: choice, options: [test, post], default: test}
+permissions: {contents: read}
+concurrency: {group: youtube, cancel-in-progress: false}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 yt_post.py
+        env:
+          YT_KEY: ${{ secrets.YT_KEY }}
+          MODE: ${{ inputs.mode || 'post' }}
