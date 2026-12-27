@@ -3,7 +3,7 @@ on:
   schedule:            # UTC. Times do not matter much: parts go up weeks early and Facebook publishes them at 7:30 PM India time.
     - cron: "7 4 * * *"
     - cron: "43 17 * * *"
-  push: {branches: [main], paths: [fb_post.py, .github/workflows/facebook.yml]}   # after a change it only checks itself
+  push: {branches: [main]}   # after a change it only checks itself; a commit message with [upload] uploads for real
   workflow_dispatch:
     inputs:
       mode: {description: "test = check only, post = upload what is missing", type: choice, options: [test, post], default: test}
@@ -23,7 +23,7 @@ jobs:
           exit ${code:-0}
         env:
           FB_KEY: ${{ secrets.FB_KEY }}
-          MODE: ${{ inputs.mode || (github.event_name == 'push' && 'test') || 'post' }}
+          MODE: ${{ inputs.mode || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[upload]') && 'test') || 'post' }}
       - name: Save the Page key (encrypted) and the list of uploaded parts
         if: always()
         run: |
