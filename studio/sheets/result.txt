@@ -1,7 +1,13 @@
-pictures for 7ad5d29a9417d7efe86008201411a14ae07f7970: build success, put online: skipped
+final for 97384de0b08b20cd90122de735f420932b8ca124: build success, put online: success
 --- ep40.txt
 all fine
-ep40 sheet ok in 8s
-ep40: voice 57.4s, 6 scenes
-ep40 sheet ok 68s
+ep40 video ok 1725 frames in 126s
+ep40: voice 57.5s, 6 scenes
+ep40: done -> out/ep40.mp4
+ep40 57.5s 1207k 9.25 MB
+ep40 make ok 255s
 ALL DONE
+ep40: 57.5 s, 1080x1920, -14.2 LUFS, black 0, 9.3 MB -> all checks passed
+--- published.txt
+40 videos online
+texts online for ep40
