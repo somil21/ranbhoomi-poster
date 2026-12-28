@@ -1,25 +1,40 @@
-pictures for 34bb330ded5561c05ffc2037024b0925c45681f6: build success, put online: skipped
+final for 09f60820887a56158ce3f932c79f7d672cd8d34a: build success, put online: success
 --- ep41.txt
 all fine
-ep41 sheet ok in 7s
+ep41 video ok 1690 frames in 88s
 ep41: voice 56.3s, 6 scenes
-ep41 sheet ok 72s
+ep41: done -> out/ep41.mp4
+ep41 56.3s 1235k 9.31 MB
+ep41 make ok 203s
 ALL DONE
+ep41: 56.3 s, 1080x1920, -14.2 LUFS, black 0, 9.3 MB -> all checks passed
 --- ep42.txt
 all fine
-ep42 sheet ok in 5s
-ep42: voice 59.5s, 6 scenes
-ep42 sheet ok 67s
+ep42 video ok 1738 frames in 102s
+ep42: voice 57.9s, 6 scenes
+ep42: done -> out/ep42.mp4
+ep42 57.9s 1197k 9.28 MB
+ep42 make ok 227s
 ALL DONE
+ep42: 57.9 s, 1080x1920, -14.1 LUFS, black 0, 9.3 MB -> all checks passed
 --- ep43.txt
 all fine
-ep43 sheet ok in 6s
+ep43 video ok 1757 frames in 125s
 ep43: voice 58.6s, 6 scenes
-ep43 sheet ok 68s
+ep43: done -> out/ep43.mp4
+ep43 58.6s 1182k 9.31 MB
+ep43 make ok 255s
 ALL DONE
+ep43: 58.6 s, 1080x1920, -14.2 LUFS, black 0, 9.3 MB -> all checks passed
 --- ep44.txt
 all fine
-ep44 sheet ok in 5s
-ep44: voice 58.3s, 6 scenes
-ep44 sheet ok 45s
+ep44 video ok 1752 frames in 134s
+ep44: voice 58.4s, 6 scenes
+ep44: done -> out/ep44.mp4
+ep44 58.4s 1186k 9.28 MB
+ep44 make ok 266s
 ALL DONE
+ep44: 58.4 s, 1080x1920, -14.2 LUFS, black 0, 9.3 MB -> all checks passed
+--- published.txt
+44 videos online
+texts online for ep41, ep42, ep43, ep44
