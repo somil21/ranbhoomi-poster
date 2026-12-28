@@ -1,25 +1,25 @@
-pictures for 3c10e771a237ffe36313b4b271a17b34b3ebb51f: build success, put online: skipped
+pictures for 34bb330ded5561c05ffc2037024b0925c45681f6: build success, put online: skipped
 --- ep41.txt
 all fine
-ep41 sheet ok in 5s
+ep41 sheet ok in 7s
 ep41: voice 56.3s, 6 scenes
-ep41 sheet ok 63s
+ep41 sheet ok 72s
 ALL DONE
 --- ep42.txt
 all fine
-ep42 sheet ok in 9s
-ep42: voice 63.6s, 6 scenes
-ep42 sheet ok 76s
+ep42 sheet ok in 5s
+ep42: voice 59.5s, 6 scenes
+ep42 sheet ok 67s
 ALL DONE
 --- ep43.txt
 all fine
 ep43 sheet ok in 6s
-ep43: voice 61.3s, 6 scenes
-ep43 sheet ok 86s
+ep43: voice 58.6s, 6 scenes
+ep43 sheet ok 68s
 ALL DONE
 --- ep44.txt
 all fine
 ep44 sheet ok in 5s
-ep44: voice 60.7s, 6 scenes
-ep44 sheet ok 68s
+ep44: voice 58.3s, 6 scenes
+ep44 sheet ok 45s
 ALL DONE
