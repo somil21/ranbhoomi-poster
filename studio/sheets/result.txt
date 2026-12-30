@@ -1,25 +1,40 @@
-pictures for a011e3ae62630d95d5f81119ce30542bc38b1cb7: build success, put online: skipped
+final for 541da85a7a1da407e5c18e93063ff6900f8a8277: build success, put online: success
 --- ep45.txt
 all fine
-ep45 sheet ok in 6s
+ep45 video ok 1664 frames in 78s
 ep45: voice 55.5s, 6 scenes
-ep45 sheet ok 66s
+ep45: done -> out/ep45.mp4
+ep45 55.5s 1256k 9.22 MB
+ep45 make ok 174s
 ALL DONE
+ep45: 55.5 s, 1080x1920, -14.2 LUFS, black 0, 9.2 MB -> all checks passed
 --- ep46.txt
 all fine
-ep46 sheet ok in 5s
+ep46 video ok 1715 frames in 138s
 ep46: voice 57.2s, 6 scenes
-ep46 sheet ok 42s
+ep46: done -> out/ep46.mp4
+ep46 57.2s 1214k 9.20 MB
+ep46 make ok 302s
 ALL DONE
+ep46: 57.2 s, 1080x1920, -14.1 LUFS, black 0, 9.2 MB -> all checks passed
 --- ep47.txt
 all fine
-ep47 sheet ok in 7s
+ep47 video ok 1710 frames in 117s
 ep47: voice 57.0s, 6 scenes
-ep47 sheet ok 90s
+ep47: done -> out/ep47.mp4
+ep47 57.0s 1218k 9.24 MB
+ep47 make ok 246s
 ALL DONE
+ep47: 57.0 s, 1080x1920, -14.2 LUFS, black 0, 9.2 MB -> all checks passed
 --- ep48.txt
 all fine
-ep48 sheet ok in 5s
+ep48 video ok 1726 frames in 58s
 ep48: voice 57.5s, 6 scenes
-ep48 sheet ok 46s
+ep48: done -> out/ep48.mp4
+ep48 57.5s 1206k 9.30 MB
+ep48 make ok 123s
 ALL DONE
+ep48: 57.5 s, 1080x1920, -14.1 LUFS, black 0, 9.3 MB -> all checks passed
+--- published.txt
+48 videos online
+texts online for ep45, ep46, ep47, ep48
